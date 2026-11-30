@@ -68,3 +68,8 @@ export const login = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 }
+
+export const googleCallback = async (req, res) => { 
+  console.log("Google callback called");
+  res.redirect("http://localhost:5173/"); 
+}

@@ -406,6 +406,10 @@ export default function Register() {
                             <span>Create Account</span>
                             {Icons.arrowRight}
                         </button>
+
+                        <a href="/api/auth/google" className="mt-4 w-full bg-[#353534] hover:bg-[#4a4a4a] active:scale-[0.99] transition-all duration-200 text-[#e5e2e1] text-sm font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-amber-500/15 cursor-pointer group">
+                            <span>Sign in with Google</span>
+                        </a>
                     </form>
 
                     {/* sign-in link */}
