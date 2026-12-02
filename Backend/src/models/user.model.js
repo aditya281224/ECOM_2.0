@@ -9,11 +9,15 @@ const userSchema = new mongoose.Schema({
   ,
   contact: {
     type: String,
-    required: true,
+    required: function () {
+      return !this.googleId;
+    },
   },
   password: {
     type: String,
-    required: true,
+    required: function(){
+      return !this.googleId;
+    },
   },
   fullname: {
     type: String,
@@ -23,12 +27,16 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: ["buyer", "seller"],  
     default: "seller",
+  },
+  googleId: {
+    type: String,
+    required:false
   }
 },{timestamps: true});
 
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
   const hashedPassword = await bcrypt.hash(this.password, 10);
   this.password = hashedPassword;
