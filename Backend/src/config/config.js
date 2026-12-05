@@ -17,6 +17,9 @@ if(!process.env.GOOGLE_CLIENT_SECRET) {
   throw new Error("Missing GOOGLE_CLIENT_SECRET variables");
 }
 
+if(!process.env.IMAGEKIT_API_KEY) {
+  throw new Error("Missing IMAGEKIT_API_KEY variables");
+}
 
 
 
@@ -26,4 +29,5 @@ export const config = {
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   NODE_ENV: process.env.NODE_ENV || "development",
+  IMAGEKIT_API_KEY: process.env.IMAGEKIT_API_KEY
 };
