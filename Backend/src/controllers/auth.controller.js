@@ -71,8 +71,6 @@ export const login = async (req, res) => {
 }
 
 export const googleCallback = async (req, res) => { 
-  console.log("Google callback called");
-  console.log(req.user);
   const {id,displayName,emails,photos} = req.user;
 
 
