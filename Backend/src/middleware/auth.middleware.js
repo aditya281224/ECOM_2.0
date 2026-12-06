@@ -5,7 +5,7 @@ import { config } from '../config/config.js';
 
 
 export const authenticateSeller = async (req, res, next) => {
-  const token = res.cookies.token;
+  const token = req.cookies.token;
   if(!token) {
     return res.status(401).json({ message: 'unautherized' });
 
