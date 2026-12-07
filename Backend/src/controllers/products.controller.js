@@ -31,3 +31,20 @@ res.status(201).json({
   success:true,
   product })
 }
+
+
+export const getSellerProducts = async(req,res) => {
+  const seller = req.user;
+  const products = await Product.find({seller:seller._id});
+  if(!products){
+    return res.status(404).json({
+      message:"No products found for this seller",
+      success:false
+    })
+  }
+  return res.status(200).json({
+    message:"Products fetched successfully",
+    success:true,
+    products
+  })
+}
