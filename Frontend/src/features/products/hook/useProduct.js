@@ -2,7 +2,7 @@ import { createProduct, getAllProducts } from "../services/product.api";
 import { setSellerProducts } from "../state/product.slice";
 import { useDispatch } from "react-redux";
 
-export const usePorduct = () => {
+export const useProduct = () => {
     const dispatch = useDispatch();
     async function handleCreateProduct(formData) {
         const data = await createProduct(formData);
