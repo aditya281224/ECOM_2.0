@@ -1,5 +1,5 @@
 import { setError, setLoading, setUser } from "../state/auth.slice";
-import { register, login } from "../service/auth.api";
+import { register, login, getMe } from "../service/auth.api";
 import { useDispatch } from "react-redux";
 
 export const useAuth = () => {
@@ -20,7 +20,7 @@ export const useAuth = () => {
 
             dispatch(setUser(data.user));
 
-            return data;
+            return data.user;
         }
         catch (error) {
             dispatch(setError(error.message));
@@ -38,7 +38,7 @@ export const useAuth = () => {
             const data = await login({ email, password });
             dispatch(setUser(data.user));
 
-            return data;
+            return data.user;
         }
         catch (error) {
             dispatch(setError(error.message));
@@ -48,7 +48,21 @@ export const useAuth = () => {
         }
     }
 
-    return { handleRegister, handleLogin };
+    async function handleGetMe() {
+        try {
+            dispatch(setLoading(true))
+            const data = await getMe();
+            dispatch(setUser(data.user));
+        }
+        catch (error) {
+            dispatch(setError(error.message));
+        }
+        finally {
+            dispatch(setLoading(false));
+        }
+    }
+
+    return { handleRegister, handleLogin, handleGetMe };
 }
 
 

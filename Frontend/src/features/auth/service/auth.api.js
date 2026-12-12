@@ -22,3 +22,8 @@ export async function login({ email, password }) {
     })
     return response.data
 }
+
+export async function getMe() {
+    const data = await authApiInstance.get("/me");
+    return data.data;
+}

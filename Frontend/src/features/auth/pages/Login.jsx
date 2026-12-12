@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Link } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "../hook/useAuth";
 
 const INITIAL_FORM = {
@@ -78,6 +78,8 @@ export default function Login() {
     const [form, setForm] = useState(INITIAL_FORM);
     const [showPassword, setShowPassword] = useState(false);
 
+    const Navigate = useNavigate();
+
     const handleChange = useCallback((e) => {
         const { name, value, type, checked } = e.target;
         setForm((prev) => ({
@@ -88,10 +90,22 @@ export default function Login() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await handleLogin({
-            email: form.email,
-            password: form.password
-        })
+        try {
+            const user = await handleLogin({
+                email: form.email,
+                password: form.password
+            })
+            if (user.role == "buyer") {
+                Navigate("/");
+            }
+            if (user.role == "seller") {
+                Navigate("/seller/dashboard");
+            }
+
+        }
+        catch (err) {
+            console.log("Login failed", err)
+        }
 
     };
 
