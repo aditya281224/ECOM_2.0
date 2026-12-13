@@ -15,3 +15,9 @@ export async function getAllProducts() {
     const products = await productApiInstance.get("/seller");
     return products.data;
 }
+
+
+export async function getProducts() {
+    const products = await productApiInstance.get("/");
+    return products.data;
+} 
